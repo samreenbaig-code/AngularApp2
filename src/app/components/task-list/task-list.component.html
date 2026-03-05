@@ -1,0 +1,13 @@
+<h2>My Tasks</h2>
+
+<div *ngFor="let task of tasks$ | async" class="task-item">
+
+  <p [class.completed]="task.completed">
+    <strong>{{task.title}}</strong> - {{task.description | truncate:25}}
+  </p>
+
+  <button (click)="toggle(task.id)" class="undo-btn">
+    {{task.completed ? 'Undo' : 'Complete'}}
+  </button>
+
+</div>
